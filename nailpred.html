@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Predict</title>
+  <link rel="stylesheet" href="/static/main.css">
+</head>
+<body>
+  <h1>Predict Nail Condition</h1>
+  <form id="predict-form" action="/predict" method="post" enctype="multipart/form-data">
+    <input type="file" name="file" accept="image/*" required>
+    <button type="submit">Upload & Predict</button>
+  </form>
+  <pre id="result"></pre>
+  <a href="/">Home</a>
+  <script>
+    const form = document.getElementById('predict-form');
+    const result = document.getElementById('result');
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const fd = new FormData(form);
+      result.textContent = 'Uploading...';
+      const res = await fetch('/predict', { method: 'POST', body: fd });
+      const data = await res.json();
+      result.textContent = JSON.stringify(data, null, 2);
+    });
+  </script>
+</body>
+</html>
